@@ -9,9 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ágnes &amp; David | Save the Date">
 <meta property="og:description" content="18.09.2027 · Madrid, España">
-<meta property="og:url" content="https://cayodavy.github.io/boda/">
-<meta property="og:image" content="https://cayodavy.github.io/boda/portada.jpg">
-<meta property="og:image:secure_url" content="https://cayodavy.github.io/boda/portada.jpg">
+<meta property="og:url" content="https://agnesydavid.eu/">
+<meta property="og:image" content="https://agnesydavid.eu/portada.jpg">
+<meta property="og:image:secure_url" content="https://agnesydavid.eu/portada.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ágnes &amp; David | Save the Date">
 <meta name="twitter:description" content="18.09.2027 · Madrid, España">
-<meta name="twitter:image" content="https://cayodavy.github.io/boda/portada.jpg">
+<meta name="twitter:image" content="https://agnesydavid.eu/portada.jpg">
 <title>Ágnes &amp; David | Save the Date</title>
 <!-- Embedded font licenses: 
 Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
@@ -227,7 +227,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   [hidden] {display:none !important}
   body {margin:0;background:radial-gradient(ellipse at 50% 15%,#fbf9f2 0,var(--ivory) 48%,#e8ebdf 100%);color:var(--forest);font:16px/1.5 var(--sans)}
   main {min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px 20px;overflow:hidden}
-  .screen {width:min(100%,500px);text-align:center;animation:appear .65s ease both}
+  .screen {grid-area:1/1;width:min(100%,500px);text-align:center;animation:appear .65s ease both}
   h1,h2,p {margin:0}
   h1,h2 {font-family:var(--serif);font-weight:400}
   h1 {font-size:clamp(3rem,9vw,4.65rem);line-height:.98;letter-spacing:-.035em}
@@ -258,15 +258,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .envelope-back,.envelope-front,.envelope-flap {position:absolute;inset:0;border-radius:3px}
   .envelope-back {background:linear-gradient(125deg,#1f382c,#3e5945);border:1px solid #1f382c}
   .envelope-front {background:linear-gradient(141deg,#3f5d48 0 39%,#213d30 39.3%,#34513e 40% 62%,#1e372b 62.2%,#2d4938 63% 100%);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);z-index:3;border:1px solid #243e31}
-  .envelope-flap {background:linear-gradient(165deg,#4b6651 0%,#294536 100%);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;z-index:4;transition:transform .7s ease;backface-visibility:visible}
-  .seal {position:absolute;width:66px;height:66px;display:grid;place-items:center;border-radius:47% 52% 46% 53%;background:radial-gradient(circle at 33% 24%,#fffaeb 0,#e9dfc6 55%,#c2ae85 100%);border:1px solid #d3c5a6;color:#294536;font:italic 1.23rem var(--serif);left:50%;top:53%;transform:translate(-50%,-50%);z-index:5;box-shadow:inset 0 1px 3px #fffdf0cc,inset 0 -2px 4px #987e5466,0 4px 8px #152a2266;transition:opacity .25s,transform .25s}
+  .envelope-flap {background:linear-gradient(165deg,#4b6651 0%,#294536 100%);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;z-index:4;backface-visibility:visible}
+  .seal {position:absolute;width:66px;height:66px;display:grid;place-items:center;border-radius:47% 52% 46% 53%;background:radial-gradient(circle at 33% 24%,#fffaeb 0,#e9dfc6 55%,#c2ae85 100%);border:1px solid #d3c5a6;color:#294536;font:italic 1.23rem var(--serif);left:50%;top:53%;transform:translate(-50%,-50%);z-index:5;box-shadow:inset 0 1px 3px #fffdf0cc,inset 0 -2px 4px #987e5466,0 4px 8px #152a2266;transition:opacity .22s ease,transform .28s ease}
   .seal::before {content:"";position:absolute;inset:7px;border:1px solid #a9926da6;border-radius:50%}
-  .letter {position:absolute;width:88%;height:85%;top:8%;left:6%;background:var(--paper);border:1px solid #e1ded0;box-shadow:0 0 15px #29453613;z-index:2;display:grid;place-items:center;font:italic 2.25rem var(--serif);transition:transform .85s .55s ease}
+  .letter {position:absolute;width:88%;height:85%;top:8%;left:6%;background:var(--paper);border:1px solid #e1ded0;box-shadow:0 0 15px #29453613;z-index:2;display:grid;place-items:center;font:italic 2.25rem var(--serif);transition:transform .8s .72s cubic-bezier(.2,.7,.25,1)}
   .letter::before {content:"";position:absolute;inset:8px;border:1px solid #b69b7055;pointer-events:none}
-  .opening .seal {opacity:0;transform:translate(-50%,-50%) scale(.7)}
-  .opening .envelope-flap {transform:rotateX(180deg);z-index:1}
-  .opening .letter {transform:translateY(-68%)}
+  .opening .seal {opacity:0;transform:translate(-50%,-50%) scale(.88)}
+  .opening .envelope-flap {animation:lift-flap .65s .16s cubic-bezier(.45,0,.25,1) both}
+  .opening .letter {transform:translateY(-43%)}
   .opening {pointer-events:none}
+  @keyframes lift-flap {
+    0% {transform:rotateX(0deg);z-index:4}
+    49% {z-index:4}
+    50% {z-index:1}
+    100% {transform:rotateX(170deg);z-index:1}
+  }
+  #reveal.leaving {animation:envelope-out .55s ease both;pointer-events:none}
+  #announcement.arriving {animation:card-in .68s cubic-bezier(.2,.7,.25,1) both;z-index:2}
+  @keyframes envelope-out {
+    from {opacity:1;transform:translateY(0) scale(1)}
+    to {opacity:0;transform:translateY(20px) scale(.96)}
+  }
+  @keyframes card-in {
+    from {opacity:0;transform:translateY(14px) scale(.96)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+  }
   .card {padding:85px 35px 70px}
   .card .monogram {font-size:2.3rem;margin-bottom:19px}
   .card h1 {margin-top:12px}
@@ -395,7 +411,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(opening || opened) return;
     opening=true;envelope.classList.add('opening');
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(()=>{opened=true;opening=false;show('announcement','names');},reduced?20:1450);
+    if(reduced) {
+      opened=true; opening=false; show('announcement','names'); return;
+    }
+    // The seal and flap finish before the letter glides out.
+    setTimeout(()=>{
+      const reveal=document.getElementById('reveal');
+      const announcement=document.getElementById('announcement');
+      opened=true;
+      reveal.setAttribute('aria-hidden','true');
+      reveal.inert=true;
+      reveal.classList.add('leaving');
+      announcement.classList.add('arriving');
+      announcement.hidden=false;
+      // Both screens overlap in the same grid cell during the crossfade.
+      setTimeout(()=>{
+        reveal.hidden=true;
+        reveal.classList.remove('leaving');
+        opening=false;
+        document.getElementById('names').focus({preventScroll:true});
+        window.scrollTo(0,0);
+      },700);
+    },1420);
   });
   updateRemembered();
 </script>
