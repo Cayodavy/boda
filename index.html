@@ -294,9 +294,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .formal {font-size:.84rem;color:#58694d;margin:0 auto 22px;max-width:265px}
   .calendar {display:inline-block;text-decoration:none;font-size:.88rem;letter-spacing:.03em;background:var(--forest);color:var(--paper);border:1px solid var(--forest);padding:12px 20px}
   .calendar:hover {background:#405b40;border-color:#405b40}
-  .calendar-download {display:table;margin:6px auto 0;padding:9px 8px;color:var(--forest);font-size:.8rem;text-decoration:underline;text-underline-offset:3px;min-height:36px}
-  .calendar-download:hover {color:var(--olive)}
-  .calendar-download:focus-visible {outline:3px solid var(--champagne);outline-offset:3px}
+  .calendar-picker {width:min(100%,285px);margin:0 auto}
+  .calendar-picker summary {display:block;list-style:none;cursor:pointer}
+  .calendar-picker summary::-webkit-details-marker {display:none}
+  .calendar-picker summary::after {content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 12px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+  .calendar-picker[open] summary::after {transform:rotate(225deg);margin-bottom:0}
+  .calendar-options {display:grid;gap:7px;padding-top:9px}
+  .calendar-option {display:block;min-height:44px;padding:10px 12px;border:1px solid #a2ad96;background:#fffcf5ed;color:var(--forest);text-decoration:none;font-size:.88rem;line-height:1.35;transition:background .2s,color .2s}
+  .calendar-option:hover {background:#e6ebdf}
+  .calendar-option:focus-visible {outline:3px solid var(--champagne);outline-offset:3px}
+  .calendar-option small {display:block;font-size:.73rem;color:#58694d;margin-top:3px}
   .language-switch {display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin-top:16px}
   .language-switch button {border:0;border-radius:0;padding:10px 13px;font-size:.87rem;min-height:44px}
   .language-switch button+button {border-left:1px solid #d2d7c9}
@@ -356,8 +363,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p class="location" data-copy="location">Madrid, España</p>
       <p class="message" data-copy="message">Reserva esta fecha para celebrar con nosotros.</p>
       <p class="formal" data-copy="formal">Próximamente recibirás la invitación formal.</p>
-      <a id="calendar" class="calendar" href="calendario-es.ics" data-copy="calendar">Guardar en mi calendario</a>
-      <a id="calendar-download" class="calendar-download" href="calendario-es.ics" download="calendario-es.ics" data-copy="calendarDownload">Descargar archivo .ics</a>
+      <details class="calendar-picker">
+        <summary class="calendar" data-copy="calendar">Guardar en mi calendario</summary>
+        <div class="calendar-options">
+          <a id="calendar-google" class="calendar-option" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <a id="calendar-outlook" class="calendar-option" href="#" target="_blank" rel="noopener noreferrer">Outlook Calendar</a>
+          <a id="calendar-other" class="calendar-option" href="#" download="Agnes-David-18-09-2027.ics"><span data-copy="calendarOther">Otros calendarios</span><small data-copy="calendarFile">Descargar evento (.ics)</small></a>
+        </div>
+      </details>
     </article>
     <nav class="language-switch" aria-label="Idioma / Nyelv / Language">
       <button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
@@ -369,15 +382,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <script>
   const translations = {
-    es: {intro:'Tenemos algo que contarte',open:'Toca para abrir',openLabel:'Abrir el sobre',save:'Save the Date',married:'¡Nos casamos!',date:'Sábado, 18 de septiembre de 2027',location:'Madrid, España',message:'Reserva esta fecha para celebrar con nosotros.',formal:'Próximamente recibirás la invitación formal.',calendar:'Guardar en mi calendario',calendarDownload:'Descargar archivo .ics',change:'Cambiar idioma',event:'Boda de Ágnes y David'},
-    hu: {intro:'Szeretnénk elmondani valamit',open:'Koppints a megnyitáshoz',openLabel:'Boríték megnyitása',save:'Jegyezd meg a dátumot',married:'Összeházasodunk!',date:'2027. szeptember 18., szombat',location:'Madrid, Spanyolország',message:'Tedd szabaddá ezt a napot, hogy velünk ünnepelhess!',formal:'Hamarosan érkezik a hivatalos meghívó.',calendar:'Mentés a naptáramba',calendarDownload:'ICS-fájl letöltése',change:'Nyelvváltás',event:'Ágnes és David esküvője'},
-    en: {intro:'We have something to tell you',open:'Tap to open',openLabel:'Open the envelope',save:'Save the Date',married:'We’re getting married!',date:'Saturday, 18 September 2027',location:'Madrid, Spain',message:'Save this date to celebrate with us.',formal:'A formal invitation will follow.',calendar:'Add to my calendar',calendarDownload:'Download .ics file',change:'Change language',event:'Ágnes and David’s wedding'}
+    es: {intro:'Tenemos algo que contarte',open:'Toca para abrir',openLabel:'Abrir el sobre',save:'Save the Date',married:'¡Nos casamos!',date:'Sábado, 18 de septiembre de 2027',location:'Madrid, España',message:'Reserva esta fecha para celebrar con nosotros.',formal:'Próximamente recibirás la invitación formal.',calendar:'Guardar en mi calendario',calendarOther:'Otros calendarios',calendarFile:'Descargar evento (.ics)',change:'Cambiar idioma',event:'Boda de Ágnes y David'},
+    hu: {intro:'Szeretnénk elmondani valamit',open:'Koppints a megnyitáshoz',openLabel:'Boríték megnyitása',save:'Jegyezd meg a dátumot',married:'Összeházasodunk!',date:'2027. szeptember 18., szombat',location:'Madrid, Spanyolország',message:'Tedd szabaddá ezt a napot, hogy velünk ünnepelhess!',formal:'Hamarosan érkezik a hivatalos meghívó.',calendar:'Mentés a naptáramba',calendarOther:'Egyéb naptárak',calendarFile:'Esemény letöltése (.ics)',change:'Nyelvváltás',event:'Ágnes és David esküvője'},
+    en: {intro:'We have something to tell you',open:'Tap to open',openLabel:'Open the envelope',save:'Save the Date',married:'We’re getting married!',date:'Saturday, 18 September 2027',location:'Madrid, Spain',message:'Save this date to celebrate with us.',formal:'A formal invitation will follow.',calendar:'Add to my calendar',calendarOther:'Other calendars',calendarFile:'Download event (.ics)',change:'Change language',event:'Ágnes and David’s wedding'}
   };
   const screens = [...document.querySelectorAll('.screen')];
   const envelope = document.getElementById('open-envelope');
-  const calendar = document.getElementById('calendar');
-  const calendarDownload = document.getElementById('calendar-download');
-  let language='es', opened=false, opening=false;
+  const calendarGoogle = document.getElementById('calendar-google');
+  const calendarOutlook = document.getElementById('calendar-outlook');
+  const calendarOther = document.getElementById('calendar-other');
+  let language='es', opened=false, opening=false, calendarUrl=null;
   let remembered='';
   try { remembered=localStorage.getItem('boda-language') || ''; } catch(e) {}
   function show(id, focusId) {
@@ -391,11 +405,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed',String(button.dataset.lang === language));
     });
   }
+  function createCalendarLink(base, params) {
+    return base + '?' + new URLSearchParams(params).toString();
+  }
+  function escapeIcs(value) {
+    return value.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+  }
   function updateCalendar(lang) {
-    const file = 'calendario-' + lang + '.ics';
-    calendar.href = file;
-    calendarDownload.href = file;
-    calendarDownload.setAttribute('download',file);
+    const t=translations[lang];
+    calendarGoogle.href=createCalendarLink('https://calendar.google.com/calendar/render',{
+      action:'TEMPLATE',text:t.event,dates:'20270918/20270919',details:t.formal,location:t.location
+    });
+    const outlookParams={
+      path:'/calendar/action/compose',rru:'addevent',subject:t.event,
+      startdt:'2027-09-18T00:00:00',enddt:'2027-09-19T00:00:00',allday:'true',
+      body:t.formal,location:t.location
+    };
+    calendarOutlook.href=createCalendarLink('https://outlook.live.com/calendar/0/deeplink/compose',outlookParams);
+    // The optional file is never opened unless the guest explicitly selects it.
+    if(calendarUrl) URL.revokeObjectURL(calendarUrl);
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Agnes David//Save the Date//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:agnes-david-20270918@cayodavy.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:20270918','DTEND;VALUE=DATE:20270919','SUMMARY:'+escapeIcs(t.event),'LOCATION:'+escapeIcs(t.location),'DESCRIPTION:'+escapeIcs(t.formal),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    calendarUrl=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    calendarOther.href=calendarUrl;
   }
   function selectLanguage(lang) {
     language=lang; remembered=lang;
